@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Machale Acosta | Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    :root {
+      --primary: #6366f1;
+      --primary-dark: #4f46e5;
+      --secondary: #ec4899;
+      --accent: #06b6d4;
+      --dark: #0f172a;
+      --darker: #020617;
+      --card: rgba(255,255,255,0.03);
+      --card-border: rgba(255,255,255,0.08);
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --facebook: #1877f2;
+      --discord: #5865f2;
+      --instagram: #e4405f;
+    }
+    
+    html { scroll-behavior: smooth; }
+    
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: var(--darker);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    
+.about-image .img-frame {
+    width: 390px;  
+    height: 390px; 
+    border-radius: 24px;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    flex-shrink: 0;
+    padding: 4px;
+    box-sizing: border-box;
+}
+
+.about-image .img-frame img {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 20px;
+    display: block;
+}
+    
+    .bg-canvas {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      z-index: 0; pointer-events: none;
+    }
+    .bg-canvas .orb {
+      position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.4;
+      animation: float 20s ease-in-out infinite;
+    }
+    .orb-1 { width: 400px; height: 400px; background: var(--primary); top: -100px; left: -100px; }
+    .orb-2 { width: 300px; height: 300px; background: var(--secondary); bottom: -50px; right: -50px; animation-delay: -7s; }
+    .orb-3 { width: 250px; height: 250px; background: var(--accent); top: 50%; left: 50%; animation-delay: -14s; }
+    @keyframes float {
+      0%,100% { transform: translate(0,0) scale(1); }
+      25% { transform: translate(50px,-30px) scale(1.1); }
+      50% { transform: translate(-30px,50px) scale(0.9); }
+      75% { transform: translate(30px,30px) scale(1.05); }
+    }
+    
+    .navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center;
+      backdrop-filter: blur(20px); background: rgba(2,6,23,0.7);
+      border-bottom: 1px solid var(--card-border); transition: all 0.3s ease;
+    }
+    .logo {
+      font-size: 1.5rem; font-weight: 800;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: var(--text-muted); text-decoration: none; font-weight: 500; font-size: 0.95rem;
+      transition: color 0.3s ease; position: relative;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px;
+      background: linear-gradient(90deg, var(--primary), var(--secondary)); transition: width 0.3s ease;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-links a:hover::after { width: 100%; }
+    .mobile-menu-btn { display: none; background: none; border: none; color: var(--text); font-size: 1.5rem; cursor: pointer; }
+    
+    .hero {
+      min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      position: relative; z-index: 1; padding: 6rem 2rem 2rem;
+    }
+    .hero-content { text-align: center; max-width: 800px; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.5rem 1.2rem; background: var(--card); border: 1px solid var(--card-border);
+      border-radius: 50px; font-size: 0.85rem; color: var(--accent); margin-bottom: 1.5rem;
+      animation: fadeInUp 0.8s ease;
+    }
+    .hero-badge .dot { width: 8px; height: 8px; background: #22c55e; border-radius: 50%; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.5; } }
+    .hero h1 { font-size: clamp(2.5rem,6vw,4.5rem); font-weight: 900; line-height: 1.1; margin-bottom: 1rem; animation: fadeInUp 0.8s ease 0.1s both; }
+    .hero h1 .gradient-text {
+      background: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .hero p { font-size: clamp(1rem,2vw,1.25rem); color: var(--text-muted); max-width: 600px; margin: 0 auto 2rem; line-height: 1.7; animation: fadeInUp 0.8s ease 0.2s both; }
+    .hero-cta { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; animation: fadeInUp 0.8s ease 0.3s both; }
+    .btn {
+      padding: 0.875rem 2rem; border-radius: 12px; font-weight: 600; font-size: 0.95rem;
+      cursor: pointer; transition: all 0.3s ease; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 0.5rem; border: none;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: white;
+      box-shadow: 0 4px 20px rgba(99,102,241,0.3);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(99,102,241,0.4); }
+    .btn-outline { background: var(--card); color: var(--text); border: 1px solid var(--card-border); }
+    .btn-outline:hover { background: rgba(255,255,255,0.05); border-color: var(--primary); }
+    @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+    
+    .about-section { padding: 4rem 2rem; position: relative; z-index: 1; }
+    .about-container { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+    .about-image .img-frame {
+      width: 100%; aspect-ratio: 1; border-radius: 24px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden;
+    }
+    .about-image .img-frame::before { content: ''; position: absolute; inset: 4px; background: var(--dark); border-radius: 20px; }
+    .about-image .avatar { position: relative; z-index: 1; font-size: 8rem; filter: drop-shadow(0 10px 30px rgba(99,102,241,0.3)); }
+    .about-content h2 { font-size: 2rem; font-weight: 800; margin-bottom: 1rem; }
+    .about-content p { color: var(--text-muted); line-height: 1.8; margin-bottom: 1.5rem; }
+    .skills { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .skill-tag {
+      padding: 0.4rem 1rem; background: var(--card); border: 1px solid var(--card-border);
+      border-radius: 50px; font-size: 0.85rem; color: var(--text-muted); transition: all 0.3s ease;
+    }
+    .skill-tag:hover { background: var(--primary); color: white; border-color: var(--primary); }
+    
+    .section-header { text-align: center; margin-bottom: 3rem; }
+    .section-header h2 { font-size: clamp(1.8rem,4vw,2.5rem); font-weight: 800; margin-bottom: 0.5rem; }
+    .section-header p { color: var(--text-muted); font-size: 1.1rem; }
+    
+    .projects-section { padding: 4rem 2rem; position: relative; z-index: 1; }
+    .projects-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 2rem; max-width: 1000px; margin: 0 auto;
+    }
+    .project-card {
+      background: var(--card); border: 1px solid var(--card-border); border-radius: 20px;
+      overflow: hidden; transition: all 0.4s ease; cursor: pointer;
+    }
+    .project-card:hover { transform: translateY(-8px); border-color: rgba(255,255,255,0.15); box-shadow: 0 20px 60px rgba(0,0,0,0.3); }
+    .project-img {
+      width: 100%; height: 200px; display: flex; align-items: center; justify-content: center;
+      font-size: 3.5rem; position: relative; overflow: hidden;
+    }
+    .project-img::after {
+      content: 'Click to View'; position: absolute; bottom: 10px; right: 10px;
+      background: rgba(0,0,0,0.6); padding: 4px 12px; border-radius: 20px;
+      font-size: 0.7rem; font-weight: 600; color: white; opacity: 0; transition: opacity 0.3s ease;
+    }
+    .project-card:hover .project-img::after { opacity: 1; }
+    .project-info { padding: 1.5rem; }
+    .project-info h3 { font-size: 1.3rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .project-info p { color: var(--text-muted); font-size: 0.95rem; line-height: 1.6; }
+    .project-tags { display: flex; gap: 0.5rem; margin-top: 1rem; }
+    .project-tag {
+      padding: 0.25rem 0.75rem; background: rgba(99,102,241,0.1); color: var(--primary);
+      border-radius: 6px; font-size: 0.75rem; font-weight: 600;
+    }
+    
+    .modal-overlay {
+      position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(2,6,23,0.95); backdrop-filter: blur(10px);
+      z-index: 1000; display: none; align-items: center; justify-content: center;
+      padding: 2rem; opacity: 0; transition: opacity 0.3s ease;
+    }
+    .modal-overlay.active { display: flex; opacity: 1; }
+    .modal-content {
+      background: var(--dark); border: 1px solid var(--card-border); border-radius: 24px;
+      max-width: 900px; width: 100%; max-height: 90vh; overflow-y: auto;
+      transform: scale(0.9) translateY(20px); transition: transform 0.3s ease;
+      position: relative;
+    }
+    .modal-overlay.active .modal-content { transform: scale(1) translateY(0); }
+    .modal-close {
+      position: absolute; top: 1rem; right: 1rem; width: 40px; height: 40px;
+      background: var(--card); border: 1px solid var(--card-border); border-radius: 12px;
+      color: var(--text); font-size: 1.5rem; cursor: pointer; display: flex; align-items: center;
+      justify-content: center; transition: all 0.3s ease; z-index: 10;
+    }
+    .modal-close:hover { background: var(--secondary); border-color: var(--secondary); }
+    .modal-header {
+      padding: 2rem 2rem 0; display: flex; align-items: center; gap: 1rem;
+    }
+    .modal-header .modal-icon { font-size: 3rem; }
+    .modal-header h2 { font-size: 1.8rem; font-weight: 800; }
+    .modal-body { padding: 1.5rem 2rem 2rem; }
+    .modal-body p { color: var(--text-muted); line-height: 1.8; margin-bottom: 1.5rem; }
+    .modal-demo {
+      background: var(--darker); border: 1px solid var(--card-border); border-radius: 16px;
+      padding: 2rem; margin-bottom: 1.5rem;
+    }
+    .modal-demo h4 { font-size: 1rem; font-weight: 600; margin-bottom: 1rem; color: var(--accent); }
+    
+    .portfolio-preview {
+      background: linear-gradient(135deg, #1e1b4b, #312e81); border-radius: 12px;
+      padding: 1.5rem; text-align: center;
+    }
+    .portfolio-preview .preview-name {
+      font-size: 1.5rem; font-weight: 800;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+      margin-bottom: 0.5rem;
+    }
+    .portfolio-preview .preview-tagline { color: #a5b4fc; font-size: 0.9rem; }
+    .portfolio-preview .preview-nav {
+      display: flex; justify-content: center; gap: 1rem; margin-top: 1rem;
+    }
+    .portfolio-preview .preview-nav span {
+      padding: 0.3rem 0.8rem; background: rgba(255,255,255,0.1); border-radius: 20px;
+      font-size: 0.7rem; color: #c7d2fe;
+    }
+    
+    .dashboard-preview { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+    .dash-card {
+      background: rgba(255,255,255,0.05); border-radius: 12px; padding: 1rem;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    .dash-card .dash-label { font-size: 0.75rem; color: var(--text-muted); margin-bottom: 0.5rem; }
+    .dash-card .dash-value { font-size: 1.5rem; font-weight: 800; }
+    .dash-card .dash-bar {
+      height: 6px; background: rgba(255,255,255,0.1); border-radius: 3px; margin-top: 0.5rem; overflow: hidden;
+    }
+    .dash-card .dash-bar-fill { height: 100%; border-radius: 3px; animation: fillBar 1.5s ease forwards; }
+    @keyframes fillBar { from { width: 0; } }
+    .dash-chart {
+      grid-column: span 2; height: 120px; background: rgba(255,255,255,0.03); border-radius: 12px;
+      display: flex; align-items: flex-end; justify-content: space-around; padding: 1rem; gap: 0.5rem;
+    }
+    .dash-chart .bar {
+      width: 100%; background: linear-gradient(to top, var(--primary), var(--accent));
+      border-radius: 4px 4px 0 0; animation: growUp 1s ease forwards; opacity: 0.8;
+    }
+    @keyframes growUp { from { height: 0; } }
+    
+    .modal-footer {
+      padding: 0 2rem 2rem; display: flex; gap: 1rem; flex-wrap: wrap;
+    }
+    .modal-footer .btn { flex: 1; min-width: 150px; justify-content: center; }
+    
+    .social-section { padding: 4rem 2rem; position: relative; z-index: 1; }
+    .social-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem; max-width: 1000px; margin: 0 auto;
+    }
+    .social-card {
+      background: var(--card); border: 1px solid var(--card-border); border-radius: 20px;
+      padding: 2rem; text-align: center; transition: all 0.4s ease; cursor: pointer;
+      position: relative; overflow: hidden;
+    }
+    .social-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; transition: height 0.4s ease;
+    }
+    .social-card.facebook::before { background: var(--facebook); }
+    .social-card.discord::before { background: var(--discord); }
+    .social-card.instagram::before { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+    .social-card:hover::before { height: 100%; opacity: 0.1; }
+    .social-card:hover { transform: translateY(-8px); border-color: rgba(255,255,255,0.15); }
+    .social-icon {
+      width: 70px; height: 70px; border-radius: 20px; display: flex; align-items: center;
+      justify-content: center; margin: 0 auto 1.5rem; font-size: 2rem; transition: transform 0.4s ease;
+    }
+    .social-card:hover .social-icon { transform: scale(1.1) rotate(-5deg); }
+    .facebook .social-icon { background: rgba(24,119,242,0.15); color: var(--facebook); }
+    .discord .social-icon { background: rgba(88,101,242,0.15); color: var(--discord); }
+    .instagram .social-icon { background: rgba(228,64,95,0.15); color: var(--instagram); }
+    .social-card h3 { font-size: 1.4rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .social-card p { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1.5rem; line-height: 1.6; }
+    .social-btn {
+      display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.75rem 1.5rem;
+      border-radius: 10px; font-weight: 600; font-size: 0.9rem; text-decoration: none;
+      transition: all 0.3s ease; border: none; cursor: pointer; color: white;
+    }
+    .facebook .social-btn { background: var(--facebook); }
+    .discord .social-btn { background: var(--discord); }
+    .instagram .social-btn { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+    .social-btn:hover { transform: scale(1.05); filter: brightness(1.2); }
+    
+    .contact-section { padding: 4rem 2rem; position: relative; z-index: 1; }
+    .contact-container {
+      max-width: 600px; margin: 0 auto; background: var(--card); border: 1px solid var(--card-border);
+      border-radius: 24px; padding: 2.5rem;
+    }
+    .form-group { margin-bottom: 1.5rem; }
+    .form-group label { display: block; margin-bottom: 0.5rem; font-weight: 500; font-size: 0.9rem; }
+    .form-group input, .form-group textarea {
+      width: 100%; padding: 0.875rem 1rem; background: rgba(255,255,255,0.03);
+      border: 1px solid var(--card-border); border-radius: 12px; color: var(--text);
+      font-family: inherit; font-size: 0.95rem; transition: all 0.3s ease;
+    }
+    .form-group input:focus, .form-group textarea:focus {
+      outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(99,102,241,0.1);
+    }
+    .form-group textarea { min-height: 120px; resize: vertical; }
+    
+    .footer {
+      padding: 2rem; text-align: center; border-top: 1px solid var(--card-border);
+      position: relative; z-index: 1; color: var(--text-muted); font-size: 0.9rem;
+    }
+    .footer-socials { display: flex; justify-content: center; gap: 1rem; margin-bottom: 1rem; }
+    .footer-socials a {
+      width: 44px; height: 44px; border-radius: 12px; background: var(--card);
+      border: 1px solid var(--card-border); display: flex; align-items: center;
+      justify-content: center; color: var(--text-muted); text-decoration: none;
+      transition: all 0.3s ease; font-size: 1.1rem;
+    }
+    .footer-socials a:hover { transform: translateY(-3px); color: white; }
+    .footer-socials a.fb:hover { background: var(--facebook); border-color: var(--facebook); }
+    .footer-socials a.dc:hover { background: var(--discord); border-color: var(--discord); }
+    .footer-socials a.ig:hover { background: var(--instagram); border-color: var(--instagram); }
+    
+    .mobile-menu {
+      display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(2,6,23,0.98); z-index: 99; flex-direction: column;
+      align-items: center; justify-content: center; gap: 2rem;
+    }
+    .mobile-menu a { color: var(--text); text-decoration: none; font-size: 1.5rem; font-weight: 600; }
+    .mobile-menu.active { display: flex; }
+    
+    .reveal { opacity: 0; transform: translateY(40px); transition: all 0.8s ease; }
+    .reveal.active { opacity: 1; transform: translateY(0); }
+    
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .mobile-menu-btn { display: block; }
+      .about-container { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 2.5rem; }
+      .social-grid { grid-template-columns: 1fr; }
+      .projects-grid { grid-template-columns: 1fr; }
+      .contact-container { padding: 1.5rem; }
+      .modal-content { margin: 1rem; }
+      .modal-header { padding: 1.5rem 1.5rem 0; }
+      .modal-body { padding: 1rem 1.5rem 1.5rem; }
+      .modal-footer { padding: 0 1.5rem 1.5rem; }
+      .dashboard-preview { grid-template-columns: 1fr; }
+      .dash-chart { grid-column: span 1; }
+    }
+    @media (max-width: 480px) {
+      .navbar { padding: 1rem; }
+      .hero { padding: 5rem 1rem 2rem; }
+      .hero-cta { flex-direction: column; align-items: center; }
+      .btn { width: 100%; justify-content: center; }
+      .social-section, .about-section, .projects-section, .contact-section { padding: 3rem 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="bg-canvas">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+</div>
+
+<nav class="navbar">
+  <div class="logo">MA.</div>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#socials">Socials</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="mobile-menu-btn" onclick="toggleMenu()">☰</button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#home" onclick="toggleMenu()">Home</a>
+  <a href="#about" onclick="toggleMenu()">About</a>
+  <a href="#projects" onclick="toggleMenu()">Projects</a>
+  <a href="#socials" onclick="toggleMenu()">Socials</a>
+  <a href="#contact" onclick="toggleMenu()">Contact</a>
+</div>
+
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="hero-badge"><span class="dot"></span>Available for opportunities</div>
+    <h1>Hi, I'm <span class="gradient-text">Machale Acosta</span></h1>
+    <p>Passionate developer & creative designer crafting digital experiences that make an impact. Let's build something amazing together.</p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn btn-primary">View My Work</a>
+      <a href="#contact" class="btn btn-outline">Get In Touch</a>
+    </div>
+  </div>
+</section>
+
+<section class="about-section" id="about">
+  <div class="section-header reveal">
+    <h2>About Me</h2>
+    <p>Get to know the person behind the code</p>
+  </div>
+    <div class="about-container reveal">
+    <div class="about-image">
+        <div class="img-frame">
+            <img src="james.jpg" alt="Machale Acosta">
+        </div>
+    </div>
+    <div class="about-content">
+        <h2>Developer & Designer</h2>
+        <p>I'm <strong>Machale Acosta</strong>, a passionate <strong>BSCS</strong> student exploring the world of <strong>Coding<strong>, modern web development. I play <strong>Basketball</strong>, i also play <Strong>Games</Strong>, and i sometimes practicing <Strong>Coding</Strong> when im bored.</p>
+        <p>When I'm not playing <strong>Basketball</strong>, <strong>Games</strong>, <strong>Coding</strong>, you'll find me connecting with the community on Discord, sharing moments on Instagram, or catching up with friends on Facebook.</p>
+        <div class="skills">
+            <span class="skill-tag">HTML/CSS</span>
+            <span class="skill-tag">JavaScript</span>
+            <span class="skill-tag">Python</span>
+        </div>
+    </div>
+</div>
+</section>
+
+<section class="projects-section" id="projects">
+  <div class="section-header reveal">
+    <h2>Featured Projects</h2>
+    <p>Click any project to see the live demo</p>
+  </div>
+  <div class="projects-grid">
+    <div class="project-card reveal" onclick="openModal('portfolio')">
+      <div class="project-img" style="background: linear-gradient(135deg, #6366f1, #ec4899);">🌐</div>
+      <div class="project-info">
+        <h3>Portfolio Website</h3>
+        <p>this is my personal portfolio with animated backgrounds, smooth scroll navigation, and interactive project showcases.</p>
+        <div class="project-tags">
+          <span class="project-tag">HTML</span>
+          <span class="project-tag">CSS</span>
+          <span class="project-tag">JavaScript</span>
+        </div>
+      </div>
+    </div>
+    
+    <div class="project-card reveal" onclick="openModal('dashboard')">
+      <div class="project-img" style="background: linear-gradient(135deg, #06b6d4, #3b82f6);">📊</div>
+      <div class="project-info">
+        <h3>Data Dashboard</h3>
+        <p>this is interactive analytics dashboard the analysis you see here is only made up with animated charts, real-time data visualization, and responsive grid layouts.</p>
+        <div class="project-tags">
+          <span class="project-tag">JavaScript</span>
+          <span class="project-tag">CSS Animations</span>
+          <span class="project-tag">Responsive</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="modal-overlay" id="modal-portfolio" onclick="closeModal(event, 'portfolio')">
+  <div class="modal-content" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="closeModal(null, 'portfolio')">×</button>
+    <div class="modal-header">
+      <span class="modal-icon">🌐</span>
+      <h2>Portfolio Website</h2>
+    </div>
+    <div class="modal-body">
+      <p>This is my personal portfolio website — a fully responsive, single-page application built with pure HTML, CSS, and JavaScript. It features animated floating orbs, smooth scroll navigation, scroll-triggered reveal animations, a mobile hamburger menu, and interactive project modals.</p>
+      <div class="modal-demo">
+        <h4>🔮 Live Preview</h4>
+        <div class="portfolio-preview">
+          <div class="preview-name">Machale Acosta</div>
+          <div class="preview-tagline">Developer & Designer</div>
+          <div class="preview-nav">
+            <span>Home</span><span>About</span><span>Projects</span><span>Contact</span>
+          </div>
+        </div>
+      </div>
+      <p><strong>Key Features:</strong> Animated gradient orbs background, smooth scroll with active nav highlighting, mobile-responsive hamburger menu, scroll reveal animations on all sections, glassmorphism cards with hover effects, and fully accessible form with validation.</p>
+    </div>
+    <div class="modal-footer">
+      <a href="#home" class="btn btn-primary" onclick="closeModal(null,'portfolio')">View Live Site ↗</a>
+      <button class="btn btn-outline" onclick="closeModal(null,'portfolio')">Close</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-dashboard" onclick="closeModal(event, 'dashboard')">
+  <div class="modal-content" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="closeModal(null, 'dashboard')">×</button>
+    <div class="modal-header">
+      <span class="modal-icon">📊</span>
+      <h2>Data Dashboard</h2>
+    </div>
+    <div class="modal-body">
+      <p>An interactive analytics dashboard that visualizes data with animated charts, progress bars, and key metric cards. Built with pure CSS animations and JavaScript for dynamic data rendering. Fully responsive and adapts to any screen size.</p>
+      <div class="modal-demo">
+        <h4>📈 Dashboard Preview</h4>
+        <div class="dashboard-preview">
+          <div class="dash-card">
+            <div class="dash-label">Total Users</div>
+            <div class="dash-value" style="color:#6366f1">12,847</div>
+            <div class="dash-bar"><div class="dash-bar-fill" style="width:78%;background:#6366f1;"></div></div>
+          </div>
+          <div class="dash-card">
+            <div class="dash-label">Revenue</div>
+            <div class="dash-value" style="color:#06b6d4">$48.2K</div>
+            <div class="dash-bar"><div class="dash-bar-fill" style="width:65%;background:#06b6d4;"></div></div>
+          </div>
+          <div class="dash-card">
+            <div class="dash-label">Bounce Rate</div>
+            <div class="dash-value" style="color:#ec4899">24.3%</div>
+            <div class="dash-bar"><div class="dash-bar-fill" style="width:24%;background:#ec4899;"></div></div>
+          </div>
+          <div class="dash-card">
+            <div class="dash-label">Active Now</div>
+            <div class="dash-value" style="color:#22c55e">1,429</div>
+            <div class="dash-bar"><div class="dash-bar-fill" style="width:45%;background:#22c55e;"></div></div>
+          </div>
+          <div class="dash-chart">
+            <div class="bar" style="height:40%;animation-delay:0.1s"></div>
+            <div class="bar" style="height:65%;animation-delay:0.2s"></div>
+            <div class="bar" style="height:50%;animation-delay:0.3s"></div>
+            <div class="bar" style="height:80%;animation-delay:0.4s"></div>
+            <div class="bar" style="height:55%;animation-delay:0.5s"></div>
+            <div class="bar" style="height:70%;animation-delay:0.6s"></div>
+            <div class="bar" style="height:45%;animation-delay:0.7s"></div>
+          </div>
+        </div>
+      </div>
+      <p><strong>Key Features:</strong> Animated bar charts with staggered grow animations, progress bars with fill transitions, metric cards with color-coded values, responsive grid that stacks on mobile, and clean dark theme with glassmorphism accents.</p>
+    </div>
+    <div class="modal-footer">
+      <a href="#projects" class="btn btn-primary" onclick="closeModal(null,'dashboard')">View Live Demo ↗</a>
+      <button class="btn btn-outline" onclick="closeModal(null,'dashboard')">Close</button>
+    </div>
+  </div>
+</div>
+
+<section class="social-section" id="socials">
+  <div class="section-header reveal">
+    <h2>Connect With Me</h2>
+    <p>Let's stay in touch across the web</p>
+  </div>
+  <div class="social-grid">
+    <div class="social-card facebook reveal" onclick="window.open('https://www.facebook.com/Machale.Acosta.7')">
+      <div class="social-icon">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+      </div>
+      <h3>Facebook</h3>
+      <p>Connect with me on Facebook to see updates, share moments, and stay connected with friends and the community.</p>
+      <button class="social-btn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+        Follow on Facebook
+      </button>
+    </div>
+    
+    <div class="social-card discord reveal" onclick="window.open('https://discord.com/channels/@me')">
+      <div class="social-icon">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+      </div>
+      <h3>Discord</h3>
+      <p>Join me on Discord for real-time chats, gaming sessions, coding discussions, and community hangouts.</p>
+      <button class="social-btn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+        Join on Discord
+      </button>
+    </div>
+    
+    <div class="social-card instagram reveal" onclick="window.open('https://www.instagram.com/webtone18/')">
+      <div class="social-icon">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+      </div>
+      <h3>Instagram</h3>
+      <p>Follow my journey on Instagram for behind-the-scenes content, daily life, creative projects, and inspiration.</p>
+      <button class="social-btn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+        Follow on Instagram
+      </button>
+    </div>
+  </div>
+</section>
+
+<section class="contact-section" id="contact">
+  <div class="section-header reveal">
+    <h2>Get In Touch</h2>
+    <p>Have a project in mind? Let's talk!</p>
+  </div>
+  <div class="contact-container reveal">
+    <form onsubmit="event.preventDefault(); alert('Message sent! I\'ll get back to you soon.');">
+      <div class="form-group">
+        <label for="name">Your Name</label>
+        <input type="text" id="name" placeholder="Ex. Machale Acosta" required>
+      </div>
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" placeholder="Ex. Acosta@example.com" required>
+      </div>
+      <div class="form-group">
+        <label for="message">Message</label>
+        <textarea id="message" placeholder="Tell me about your project..." required></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">Send Message </button>
+    </form>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-socials">
+    <a href="https://facebook.com" target="_blank" class="fb" title="Facebook">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+    </a>
+    <a href="https://discord.com" target="_blank" class="dc" title="Discord">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+    </a>
+    <a href="https://instagram.com" target="_blank" class="ig" title="Instagram">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+    </a>
+  </div>
+  <p>© 2026 Machale Acosta. Built with passion.</p>
+</footer>
+
+<script>
+  function toggleMenu() { document.getElementById('mobileMenu').classList.toggle('active'); }
+  
+  function openModal(project) {
+    const modal = document.getElementById('modal-' + project);
+    modal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal(e, project) {
+    if (e && e.target !== e.currentTarget) return;
+    const modal = document.getElementById('modal-' + project);
+    modal.classList.remove('active');
+    document.body.style.overflow = '';
+  }
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+      document.querySelectorAll('.modal-overlay.active').forEach(m => {
+        m.classList.remove('active');
+        document.body.style.overflow = '';
+      });
+    }
+  });
+  
+  const revealElements = document.querySelectorAll('.reveal');
+  const revealOnScroll = () => {
+    revealElements.forEach(el => {
+      if (el.getBoundingClientRect().top < window.innerHeight - 100) {
+        el.classList.add('active');
+      }
+    });
+  };
+  window.addEventListener('scroll', revealOnScroll);
+  revealOnScroll();
+  
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+  
+  const navbar = document.querySelector('.navbar');
+  window.addEventListener('scroll', () => {
+    navbar.style.background = window.scrollY > 50 ? 'rgba(2,6,23,0.9)' : 'rgba(2,6,23,0.7)';
+  });
+</script>
+
+</body>
+</html>
